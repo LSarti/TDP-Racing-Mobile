@@ -99,7 +99,7 @@ class _RacesPageState extends ConsumerState<RacesPage> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '${selected.venue}  •  ${selected.raceDate ?? 'Data não informada'}',
+                            '${selected.venue}  •  ${selected.raceDate ?? "Data não informada"}',
                             style: const TextStyle(
                               color: TdpColors.muted,
                               fontSize: 11,
