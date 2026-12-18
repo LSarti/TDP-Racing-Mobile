@@ -38,6 +38,9 @@ jobs:
           test -f assets/seed_data.json
           test -f scripts/prepare_android.py
 
+      - name: Install launcher icon image tooling
+        run: python3 -m pip install --disable-pip-version-check pillow
+
       - name: Generate Android platform files
         run: |
           flutter create --platforms=android --org com.tdpracing --project-name tdp_racing_next .
