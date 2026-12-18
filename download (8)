@@ -1,0 +1,21 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+
+# Generated platform and IDE state
+android/.gradle/
+android/local.properties
+android/key.properties
+.idea/
+.vscode/
+*.iml
+
+# Local environment / logs
+*.log
+.DS_Store
+Thumbs.db

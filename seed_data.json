@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-18T02:00:05Z",
+  "championship": {
+    "name": "TDP Racing",
+    "season": "2025 / 2026",
+    "totalRaces": 10
+  },
+  "drivers": [
+    {
+      "id": 1,
+      "name": "BERTON",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Berton.png"
+    },
+    {
+      "id": 2,
+      "name": "GUIMA",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Guima.png"
+    },
+    {
+      "id": 3,
+      "name": "REX",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Rex.png"
+    },
+    {
+      "id": 4,
+      "name": "ROBINHO",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Robinho.png"
+    },
+    {
+      "id": 5,
+      "name": "HENRIQUE",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Henrique.png"
+    },
+    {
+      "id": 6,
+      "name": "ROSE",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Rose.png"
+    },
+    {
+      "id": 7,
+      "name": "NICOLAS",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Nicolas.png"
+    },
+    {
+      "id": 8,
+      "name": "LUCAS",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Lucas.png"
+    },
+    {
+      "id": 9,
+      "name": "GUILHERME",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Guilherme.png"
+    },
+    {
+      "id": 10,
+      "name": "HIRO",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Hiro.png"
+    },
+    {
+      "id": 11,
+      "name": "RIAN",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Rian.png"
+    },
+    {
+      "id": 12,
+      "name": "CAUA",
+      "photo": "https://raw.githubusercontent.com/LSarti/Kart/main/Caua.png"
+    }
+  ],
+  "races": [
+    {
+      "id": 1,
+      "name": "KGV 04/25",
+      "venue": "KGV",
+      "raceDate": "04/25",
+      "trackCode": "kgv_113",
+      "trackLengthMeters": null,
+      "configurationNote": null
+    },
+    {
+      "id": 2,
+      "name": "DREAM CAR 11/25",
+      "venue": "DREAM CAR",
+      "raceDate": "11/25",
+      "trackCode": "dreamcar",
+      "trackLengthMeters": null,
+      "configurationNote": null
+    },
+    {
+      "id": 3,
+      "name": "KGV 07/26",
+      "venue": "KGV",
+      "raceDate": "07/26",
+      "trackCode": "kgv_113",
+      "trackLengthMeters": null,
+      "configurationNote": null
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "raceId": 1,
+      "driverId": 1,
+      "position": 1,
+      "points": 10.0,
+      "bestLap": "1:21.076",
+      "bestLapMs": 81076
+    },
+    {
+      "id": 2,
+      "raceId": 2,
+      "driverId": 1,
+      "position": 1,
+      "points": 10.0,
+      "bestLap": "00:37.30",
+      "bestLapMs": 37300
+    },
+    {
+      "id": 3,
+      "raceId": 1,
+      "driverId": 2,
+      "position": 2,
+      "points": 7.0,
+      "bestLap": "1:24.100",
+      "bestLapMs": 84100
+    },
+    {
+      "id": 4,
+      "raceId": 2,
+      "driverId": 3,
+      "position": 2,
+      "points": 7.0,
+      "bestLap": "00:39.06",
+      "bestLapMs": 39060
+    },
+    {
+      "id": 5,
+      "raceId": 1,
+      "driverId": 4,
+      "position": 3,
+      "points": 5.0,
+      "bestLap": "1:22.513",
+      "bestLapMs": 82513
+    },
+    {
+      "id": 6,
+      "raceId": 1,
+      "driverId": 5,
+      "position": 4,
+      "points": 3.0,
+      "bestLap": "1:23.065",
+      "bestLapMs": 83065
+    },
+    {
+      "id": 7,
+      "raceId": 2,
+      "driverId": 5,
+      "position": 3,
+      "points": 5.0,
+      "bestLap": "00:40.00",
+      "bestLapMs": 40000
+    },
+    {
+      "id": 8,
+      "raceId": 1,
+      "driverId": 6,
+      "position": 5,
+      "points": 2.0,
+      "bestLap": "1:22.484",
+      "bestLapMs": 82484
+    },
+    {
+      "id": 9,
+      "raceId": 2,
+      "driverId": 7,
+      "position": 4,
+      "points": 3.0,
+      "bestLap": "00:42.20",
+      "bestLapMs": 42200
+    },
+    {
+      "id": 10,
+      "raceId": 1,
+      "driverId": 8,
+      "position": 6,
+      "points": 1.0,
+      "bestLap": "1:24.546",
+      "bestLapMs": 84546
+    },
+    {
+      "id": 11,
+      "raceId": 2,
+      "driverId": 9,
+      "position": 5,
+      "points": 2.0,
+      "bestLap": "00:39.07",
+      "bestLapMs": 39070
+    },
+    {
+      "id": 12,
+      "raceId": 1,
+      "driverId": 10,
+      "position": 7,
+      "points": 0.0,
+      "bestLap": "1:27.268",
+      "bestLapMs": 87268
+    },
+    {
+      "id": 13,
+      "raceId": 2,
+      "driverId": 2,
+      "position": 6,
+      "points": 1.0,
+      "bestLap": "00:38.34",
+      "bestLapMs": 38340
+    },
+    {
+      "id": 14,
+      "raceId": 1,
+      "driverId": 9,
+      "position": 8,
+      "points": 0.0,
+      "bestLap": "1:30.691",
+      "bestLapMs": 90691
+    },
+    {
+      "id": 15,
+      "raceId": 2,
+      "driverId": 11,
+      "position": 7,
+      "points": 0.0,
+      "bestLap": "00:38.30",
+      "bestLapMs": 38300
+    },
+    {
+      "id": 16,
+      "raceId": 1,
+      "driverId": 7,
+      "position": 9,
+      "points": 0.0,
+      "bestLap": "1:31.910",
+      "bestLapMs": 91910
+    },
+    {
+      "id": 17,
+      "raceId": 2,
+      "driverId": 6,
+      "position": 8,
+      "points": 0.0,
+      "bestLap": "00:38.60",
+      "bestLapMs": 38600
+    },
+    {
+      "id": 18,
+      "raceId": 1,
+      "driverId": 11,
+      "position": 10,
+      "points": 0.0,
+      "bestLap": "1:30.590",
+      "bestLapMs": 90590
+    },
+    {
+      "id": 19,
+      "raceId": 2,
+      "driverId": 10,
+      "position": 9,
+      "points": 0.0,
+      "bestLap": "00:42.08",
+      "bestLapMs": 42080
+    },
+    {
+      "id": 20,
+      "raceId": 2,
+      "driverId": 12,
+      "position": 11,
+      "points": 0.0,
+      "bestLap": "00:47.75",
+      "bestLapMs": 47750
+    },
+    {
+      "id": 21,
+      "raceId": 2,
+      "driverId": 8,
+      "position": 10,
+      "points": 0.0,
+      "bestLap": "00:46.81",
+      "bestLapMs": 46810
+    },
+    {
+      "id": 22,
+      "raceId": 3,
+      "driverId": 6,
+      "position": 1,
+      "points": 10.0,
+      "bestLap": "1:02.699",
+      "bestLapMs": 62699
+    },
+    {
+      "id": 23,
+      "raceId": 3,
+      "driverId": 5,
+      "position": 2,
+      "points": 7.0,
+      "bestLap": "1:04.819",
+      "bestLapMs": 64819
+    },
+    {
+      "id": 24,
+      "raceId": 3,
+      "driverId": 1,
+      "position": 3,
+      "points": 5.0,
+      "bestLap": "1:05.547",
+      "bestLapMs": 65547
+    },
+    {
+      "id": 25,
+      "raceId": 3,
+      "driverId": 3,
+      "position": 4,
+      "points": 3.0,
+      "bestLap": "1:05.584",
+      "bestLapMs": 65584
+    },
+    {
+      "id": 26,
+      "raceId": 3,
+      "driverId": 11,
+      "position": 5,
+      "points": 2.0,
+      "bestLap": "1:05.542",
+      "bestLapMs": 65542
+    },
+    {
+      "id": 27,
+      "raceId": 3,
+      "driverId": 8,
+      "position": 6,
+      "points": 1.0,
+      "bestLap": "1:08.143",
+      "bestLapMs": 68143
+    }
+  ],
+  "tracks": {}
+}

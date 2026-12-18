@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480">
+<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1000" height="480" rx="24" fill="#0b0a12"/>
+<path d="M84 80 C150 28 262 44 325 62 L770 62 C846 62 900 93 912 155 C920 205 883 233 820 230 L680 222 C645 218 628 244 644 276 C661 310 705 306 714 340 C722 372 682 396 635 386 L455 350 C410 342 386 373 405 405 C420 431 386 447 347 430 L165 394 C103 382 65 342 83 284 C94 248 144 228 192 231 L310 240 C352 242 370 215 348 184 C323 150 268 151 251 180 C233 210 203 208 187 185 C173 165 195 142 215 124 C180 117 146 111 115 122 C82 134 47 109 84 80 Z" fill="none" stroke="#5f35a3" stroke-width="34" opacity=".26" filter="url(#glow)"/>
+<path d="M84 80 C150 28 262 44 325 62 L770 62 C846 62 900 93 912 155 C920 205 883 233 820 230 L680 222 C645 218 628 244 644 276 C661 310 705 306 714 340 C722 372 682 396 635 386 L455 350 C410 342 386 373 405 405 C420 431 386 447 347 430 L165 394 C103 382 65 342 83 284 C94 248 144 228 192 231 L310 240 C352 242 370 215 348 184 C323 150 268 151 251 180 C233 210 203 208 187 185 C173 165 195 142 215 124 C180 117 146 111 115 122 C82 134 47 109 84 80 Z" fill="none" stroke="#f7f5ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M520 350 L520 402" stroke="#f7f5ff" stroke-width="10"/>
+<path d="M510 350 L510 402 M530 350 L530 402" stroke="#16121f" stroke-width="4" stroke-dasharray="8 8"/>
+</svg>
