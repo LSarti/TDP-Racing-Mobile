@@ -103,7 +103,7 @@ class DashboardPage extends ConsumerWidget {
                       Column(
                         children: [
                           SizedBox(
-                            height: 250,
+                            height: 310,
                             child: _TopThreeCard(
                               standings: standings,
                               onOpen: () => context.go('/standings'),
@@ -320,51 +320,112 @@ class _TopThreeCard extends StatelessWidget {
   final VoidCallback onOpen;
 
   @override
-  Widget build(BuildContext context) => TdpCard(
-    padding: const EdgeInsets.fromLTRB(17, 15, 17, 12),
-    gradient: const LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [Color(0xFF191321), Color(0xFF110F18), Color(0xFF17111D)],
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final narrow = constraints.maxWidth < 440;
+      return TdpCard(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF191321), Color(0xFF110F18), Color(0xFF17111D)],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const _HeaderIcon(icon: Icons.emoji_events_rounded),
-            const SizedBox(width: 10),
-            const Expanded(
-              child: Column(
+            if (narrow) ...[
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Top 3 do campeonato',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
-                  ),
-                  SizedBox(height: 3),
-                  Text(
-                    'Pontuação acumulada  •  temporada 2025 / 2026',
-                    style: TextStyle(color: TdpColors.muted, fontSize: 10),
+                  const _HeaderIcon(icon: Icons.emoji_events_rounded),
+                  const SizedBox(width: 10),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Top 3 do campeonato',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        SizedBox(height: 3),
+                        Text(
+                          'Pontuação acumulada • temporada 2025 / 2026',
+                          maxLines: 2,
+                          style: TextStyle(
+                            color: TdpColors.muted,
+                            fontSize: 9,
+                            height: 1.25,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-            ),
-            OutlinedButton(
-              onPressed: onOpen,
-              child: const Text('Ver classificação'),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: onOpen,
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 5,
+                    ),
+                    minimumSize: const Size(0, 30),
+                  ),
+                  child: const Text('Ver classificação'),
+                ),
+              ),
+            ] else
+              Row(
+                children: [
+                  const _HeaderIcon(icon: Icons.emoji_events_rounded),
+                  const SizedBox(width: 10),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Top 3 do campeonato',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        SizedBox(height: 3),
+                        Text(
+                          'Pontuação acumulada  •  temporada 2025 / 2026',
+                          style: TextStyle(
+                            color: TdpColors.muted,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  OutlinedButton(
+                    onPressed: onOpen,
+                    child: const Text('Ver classificação'),
+                  ),
+                ],
+              ),
+            SizedBox(height: narrow ? 1 : 4),
+            Expanded(
+              child: PodiumWidget(
+                standings: standings.take(3).toList(),
+                compact: true,
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 4),
-        Expanded(
-          child: PodiumWidget(
-            standings: standings.take(3).toList(),
-            compact: true,
-          ),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }
 
