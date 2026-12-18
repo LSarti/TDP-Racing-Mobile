@@ -1,6 +1,5 @@
 from pathlib import Path
 import re
-import shutil
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
@@ -12,7 +11,7 @@ text = manifest.read_text(encoding='utf-8')
 if 'android.permission.INTERNET' not in text:
     text = re.sub(
         r'(<manifest[^>]*>)',
-        r'\\1\\n    <uses-permission android:name="android.permission.INTERNET" />',
+        r'\1\n    <uses-permission android:name="android.permission.INTERNET" />',
         text,
         count=1,
     )
@@ -33,7 +32,6 @@ elif gradle_groovy.exists():
     gradle_text = gradle_text.replace('minSdkVersion flutter.minSdkVersion', 'minSdkVersion 24')
     gradle_groovy.write_text(gradle_text, encoding='utf-8')
 
-# Generate density-specific launcher PNGs from the approved TDP Racing artwork.
 icon_source = root / 'assets' / 'branding' / 'tdp_racing_app_icon.png'
 if not icon_source.exists():
     raise SystemExit(f'Ícone TDP Racing não encontrado: {icon_source}')
@@ -53,7 +51,6 @@ with Image.open(icon_source) as image:
         resized = icon.resize((size, size), Image.Resampling.LANCZOS)
         resized.save(destination / 'ic_launcher.png', optimize=True)
 
-# Remove Flutter's default adaptive icon XML so Android uses the new PNG asset.
 adaptive_dir = root / 'android' / 'app' / 'src' / 'main' / 'res' / 'mipmap-anydpi-v26'
 for filename in ('ic_launcher.xml', 'ic_launcher_round.xml'):
     adaptive_file = adaptive_dir / filename
