@@ -4,7 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tdp_racing_next/core/providers.dart';
-import 'package:tdp_racing_next/core/services/import_parser.dart';
+import 'package:tdp_racing_next/features/import/import_parser.dart';
 import 'package:tdp_racing_next/core/services/photo_storage_service.dart';
 import 'package:tdp_racing_next/core/theme/app_theme.dart';
 import 'package:tdp_racing_next/core/widgets/tdp_card.dart';

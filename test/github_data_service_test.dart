@@ -81,6 +81,7 @@ void main() {
     });
 
     test('reads the bundled legacy seed structure', () async {
+      final service = GitHubDataService();
       final source = await rootBundle.loadString('assets/seed_data.json');
       final snapshot = service.snapshotFromJson(source);
       expect(snapshot.races, hasLength(3));

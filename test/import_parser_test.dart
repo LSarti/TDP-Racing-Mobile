@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:excel_plus/excel_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tdp_racing_next/core/services/import_parser.dart';
+import 'package:tdp_racing_next/features/import/import_parser.dart';
 
 void main() {
   test('lê CSV com cabeçalhos em português e campos com vírgulas', () {
