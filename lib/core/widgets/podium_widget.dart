@@ -48,13 +48,13 @@ class _PodiumWidgetState extends State<PodiumWidget>
       2: Color(0xFFFFA06D),
     };
     final heights = <int, double>{
-      0: widget.compact ? 42 : 122,
-      1: widget.compact ? 31 : 96,
-      2: widget.compact ? 24 : 78,
+      0: widget.compact ? 56 : 122,
+      1: widget.compact ? 42 : 96,
+      2: widget.compact ? 38 : 78,
     };
     const labels = <int, String>{0: '1º', 1: '2º', 2: '3º'};
     return SizedBox(
-      height: widget.compact ? 176 : 300,
+      height: widget.compact ? 190 : 300,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: order.map((index) {

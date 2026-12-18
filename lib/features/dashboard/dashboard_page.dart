@@ -103,7 +103,7 @@ class DashboardPage extends ConsumerWidget {
                       Column(
                         children: [
                           SizedBox(
-                            height: 310,
+                            height: 350,
                             child: _TopThreeCard(
                               standings: standings,
                               onOpen: () => context.go('/standings'),
@@ -147,7 +147,7 @@ class DashboardPage extends ConsumerWidget {
                             ),
                             const SizedBox(height: 12),
                             SizedBox(
-                              height: 205,
+                              height: 250,
                               child: _HeroCard(
                                 latestRace: latestRace?.name,
                                 onOpen: () => context.go('/standings'),
@@ -191,7 +191,7 @@ class DashboardPage extends ConsumerWidget {
                           ),
                           const SizedBox(height: 12),
                           SizedBox(
-                            height: 340,
+                            height: 520,
                             child: _LatestRaceCard(
                               snapshot: data,
                               race: latestRace,
@@ -275,42 +275,55 @@ class _DashboardEyebrow extends StatelessWidget {
   const _DashboardEyebrow();
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      const Text(
-        'TDP RACING  /  PERFORMANCE CENTER',
-        style: TextStyle(
-          color: Color(0xFFC5A5FF),
-          fontWeight: FontWeight.w900,
-          letterSpacing: 1.8,
-          fontSize: 10,
-        ),
-      ),
-      const Spacer(),
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: TdpColors.lime.withValues(alpha: .08),
-          border: Border.all(color: TdpColors.lime.withValues(alpha: .25)),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: const Row(
-          children: [
-            Icon(Icons.circle, color: TdpColors.lime, size: 6),
-            SizedBox(width: 7),
-            Text(
-              'PAINEL ATUALIZADO',
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final compact = constraints.maxWidth < 440;
+      return Row(
+        children: [
+          Expanded(
+            child: Text(
+              'TDP RACING  /  PERFORMANCE CENTER',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: TdpColors.lime,
-                fontSize: 8,
+                color: const Color(0xFFC5A5FF),
                 fontWeight: FontWeight.w900,
-                letterSpacing: .8,
+                letterSpacing: compact ? 1.15 : 1.8,
+                fontSize: compact ? 9 : 10,
               ),
             ),
-          ],
-        ),
-      ),
-    ],
+          ),
+          const SizedBox(width: 8),
+          Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: compact ? 7 : 10,
+              vertical: 6,
+            ),
+            decoration: BoxDecoration(
+              color: TdpColors.lime.withValues(alpha: .08),
+              border: Border.all(color: TdpColors.lime.withValues(alpha: .25)),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.circle, color: TdpColors.lime, size: 6),
+                const SizedBox(width: 6),
+                Text(
+                  compact ? 'ONLINE' : 'PAINEL ATUALIZADO',
+                  style: TextStyle(
+                    color: TdpColors.lime,
+                    fontSize: compact ? 7 : 8,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: .65,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    },
   );
 }
 
@@ -541,7 +554,6 @@ class _HeroCard extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(
                 color: TdpColors.accent.withValues(alpha: .12),
-                width: 1,
               ),
               boxShadow: [
                 BoxShadow(
@@ -554,12 +566,12 @@ class _HeroCard extends StatelessWidget {
           ),
         ),
         Positioned(
-          right: 22,
-          bottom: 4,
+          right: 18,
+          bottom: 10,
           child: Icon(
             Icons.sports_motorsports_rounded,
-            size: 142,
-            color: TdpColors.accent.withValues(alpha: .17),
+            size: 132,
+            color: TdpColors.accent.withValues(alpha: .14),
           ),
         ),
         Positioned(
@@ -580,20 +592,22 @@ class _HeroCard extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(26, 24, 22, 20),
+          padding: const EdgeInsets.fromLTRB(22, 19, 20, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
                 'TDP RACING  •  PERFORMANCE CENTER',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Color(0xFFD3B8FF),
                   fontSize: 9,
-                  letterSpacing: 1.6,
+                  letterSpacing: 1.35,
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 12),
               const Text.rich(
                 TextSpan(
                   children: [
@@ -607,29 +621,46 @@ class _HeroCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 34,
+                  fontSize: 31,
+                  height: 1.05,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: -1.2,
+                  letterSpacing: -1.1,
                 ),
               ),
-              const SizedBox(height: 7),
-              const SizedBox(
-                width: 270,
+              const SizedBox(height: 8),
+              const ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 310),
                 child: Text(
                   'Dados, desempenho e história do campeonato em um só lugar.',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: Color(0xFFD5CCDF),
                     fontSize: 13,
-                    height: 1.35,
+                    height: 1.3,
                   ),
                 ),
               ),
-              const SizedBox(height: 15),
-              OutlinedButton.icon(
-                onPressed: onOpen,
-                icon: const Icon(Icons.arrow_forward_rounded, size: 14),
-                label: const Text('Explorar campeonato'),
+              const SizedBox(height: 13),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  onPressed: onOpen,
+                  icon: const Icon(Icons.arrow_forward_rounded, size: 14),
+                  label: const Text('Explorar campeonato'),
+                  style: OutlinedButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 13,
+                      vertical: 11,
+                    ),
+                    minimumSize: const Size(0, 39),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                ),
               ),
               const Spacer(),
               Row(
@@ -640,15 +671,19 @@ class _HeroCard extends StatelessWidget {
                     color: TdpColors.accent,
                   ),
                   const SizedBox(width: 7),
-                  Text(
-                    latestRace == null
-                        ? 'AGUARDANDO PRIMEIRA ETAPA'
-                        : 'ÚLTIMA ETAPA  •  ${latestRace!.toUpperCase()}',
-                    style: const TextStyle(
-                      color: TdpColors.muted,
-                      fontSize: 8,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: .8,
+                  Expanded(
+                    child: Text(
+                      latestRace == null
+                          ? 'AGUARDANDO PRIMEIRA ETAPA'
+                          : 'ÚLTIMA ETAPA  •  ${latestRace!.toUpperCase()}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: TdpColors.muted,
+                        fontSize: 8,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: .7,
+                      ),
                     ),
                   ),
                 ],
@@ -720,211 +755,311 @@ class _LatestRaceCard extends StatelessWidget {
   final RaceResult? bestLap;
   final VoidCallback onOpen;
 
+  Widget _winnerPanel({bool compact = false}) => Container(
+    width: double.infinity,
+    padding: EdgeInsets.all(compact ? 10 : 12),
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(
+        colors: [Color(0xFF281D39), Color(0xFF1B1426)],
+      ),
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: TdpColors.accent.withValues(alpha: .25)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'VENCEDOR DA ETAPA',
+          style: TextStyle(
+            color: TdpColors.muted,
+            fontSize: 8,
+            fontWeight: FontWeight.w900,
+            letterSpacing: .9,
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          winner?.name ?? 'Sem vencedor',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: TdpColors.accent,
+            fontSize: compact ? 17 : 19,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _trackMap() => ClipRRect(
+    borderRadius: BorderRadius.circular(11),
+    child: Container(
+      height: 118,
+      width: double.infinity,
+      color: const Color(0xFF0A0910),
+      child: race == null
+          ? const Icon(
+              Icons.route_rounded,
+              size: 62,
+              color: TdpColors.accent,
+            )
+          : TrackMapImage(
+              snapshot: snapshot,
+              race: race!,
+              fallbackAsset: _trackAsset(race!.trackCode),
+              fit: BoxFit.contain,
+            ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    final bestLapDriver = bestLap == null ? null : bestLap!.driverId;
-    return TdpCard(
-      padding: const EdgeInsets.fromLTRB(17, 15, 17, 13),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final compact = constraints.maxWidth < 390;
-              final heading = Row(
-                children: [
-                  const _HeaderIcon(icon: Icons.timer_rounded),
-                  const SizedBox(width: 10),
-                  const Expanded(
-                    child: Text(
-                      'Última corrida',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
-                    ),
-                  ),
-                ],
-              );
-              final action = OutlinedButton(
-                onPressed: onOpen,
-                child: const Text('Ver resultado completo'),
-              );
-              if (!compact) {
-                return Row(
-                  children: [Expanded(child: heading), action],
-                );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  heading,
-                  const SizedBox(height: 8),
-                  Align(alignment: Alignment.centerRight, child: action),
-                ],
-              );
-            },
+    final bestLapDriver = bestLap?.driverId;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final mobile = constraints.maxWidth < 520;
+        final heading = Row(
+          children: [
+            const _HeaderIcon(icon: Icons.timer_rounded),
+            const SizedBox(width: 10),
+            const Expanded(
+              child: Text(
+                'Última corrida',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+              ),
+            ),
+          ],
+        );
+        final action = OutlinedButton(
+          onPressed: onOpen,
+          style: OutlinedButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+            minimumSize: const Size(0, 38),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          const SizedBox(height: 14),
-          Expanded(
-            child: Row(
+          child: const Text('Ver resultado completo'),
+        );
+
+        if (mobile) {
+          return TdpCard(
+            padding: const EdgeInsets.fromLTRB(15, 14, 15, 14),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  flex: 9,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                heading,
+                const SizedBox(height: 7),
+                Align(alignment: Alignment.centerRight, child: action),
+                const SizedBox(height: 10),
+                if (race == null)
+                  const Expanded(
+                    child: Center(child: Text('Nenhuma etapa registrada')),
+                  )
+                else ...[
+                  Row(
                     children: [
-                      if (race == null) ...[
-                        const Spacer(),
-                        const Center(child: Text('Nenhuma etapa registrada')),
-                        const Spacer(),
-                      ] else ...[
-                        Row(
+                      const _MiniTag('KGV'),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const _MiniTag('KGV'),
-                            const SizedBox(width: 9),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    race!.name,
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w900,
-                                    ),
-                                  ),
-                                  Text(
-                                    race!.raceDate ?? 'Última etapa registrada',
-                                    style: const TextStyle(
-                                      color: TdpColors.muted,
-                                      fontSize: 9,
-                                    ),
-                                  ),
-                                ],
+                            Text(
+                              race!.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            Text(
+                              race!.raceDate ?? 'Última etapa registrada',
+                              style: const TextStyle(
+                                color: TdpColors.muted,
+                                fontSize: 9,
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF281D39), Color(0xFF1B1426)],
-                            ),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: TdpColors.accent.withValues(alpha: .25),
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'VENCEDOR DA ETAPA',
-                                style: TextStyle(
-                                  color: TdpColors.muted,
-                                  fontSize: 8,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: .9,
-                                ),
-                              ),
-                              const SizedBox(height: 5),
-                              Text(
-                                winner?.name ?? 'Sem vencedor',
-                                style: const TextStyle(
-                                  color: TdpColors.accent,
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 9),
-                        _InfoLine(
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  _winnerPanel(compact: true),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _InfoLine(
                           label: 'Melhor volta',
                           value: bestLap?.bestLap ?? 'Sem tempo',
                           accent: TdpColors.amber,
                         ),
-                        _InfoLine(
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _InfoLine(
                           label: 'Resultados',
                           value: '${results.length} pilotos',
                         ),
-                        const Spacer(),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 5,
-                          children: results
-                              .take(3)
-                              .map(
-                                (result) => _MiniTag(
-                                  '${result.position}º  ${result.driverId == bestLapDriver ? '★ ' : ''}${result.driverId == (results.isNotEmpty ? results.first.driverId : -1) ? 'P1' : 'P${result.position}'}',
-                                ),
-                              )
-                              .toList(),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 13),
-                Container(width: 1, color: TdpColors.border),
-                const SizedBox(width: 13),
-                Expanded(
-                  flex: 10,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'MAPA DA PISTA',
-                        style: TextStyle(
-                          color: TdpColors.muted,
-                          fontSize: 8,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1.1,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(11),
-                          child: Container(
-                            width: double.infinity,
-                            color: const Color(0xFF0A0910),
-                            child: race == null
-                                ? const Icon(
-                                    Icons.route_rounded,
-                                    size: 62,
-                                    color: TdpColors.accent,
-                                  )
-                                : TrackMapImage(
-                                    snapshot: snapshot,
-                                    race: race!,
-                                    fallbackAsset: _trackAsset(race!.trackCode),
-                                    fit: BoxFit.contain,
-                                  ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 7),
-                      Text(
-                        race == null
-                            ? 'Aguardando cadastro'
-                            : '${race!.venue}  •  ${race!.trackLengthMeters == null ? 'Mapa oficial' : '${race!.trackLengthMeters} m'}',
-                        style: const TextStyle(
-                          color: TdpColors.muted,
-                          fontSize: 9,
-                        ),
                       ),
                     ],
                   ),
-                ),
+                  const SizedBox(height: 9),
+                  const Text(
+                    'MAPA DA PISTA',
+                    style: TextStyle(
+                      color: TdpColors.muted,
+                      fontSize: 8,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  _trackMap(),
+                  const SizedBox(height: 6),
+                  Text(
+                    race == null
+                        ? 'Aguardando cadastro'
+                        : '${race!.venue}  •  ${race!.trackLengthMeters == null ? 'Mapa oficial' : '${race!.trackLengthMeters} m'}',
+                    style: const TextStyle(
+                      color: TdpColors.muted,
+                      fontSize: 9,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 5,
+                    children: results.take(3).map((result) {
+                      final isBest = result.driverId == bestLapDriver;
+                      return _MiniTag(
+                        '${result.position}º  ${isBest ? '★ ' : ''}P${result.position}',
+                      );
+                    }).toList(),
+                  ),
+                ],
               ],
             ),
+          );
+        }
+
+        return TdpCard(
+          padding: const EdgeInsets.fromLTRB(17, 15, 17, 13),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [Expanded(child: heading), action]),
+              const SizedBox(height: 14),
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      flex: 9,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (race == null) ...[
+                            const Spacer(),
+                            const Center(child: Text('Nenhuma etapa registrada')),
+                            const Spacer(),
+                          ] else ...[
+                            Row(
+                              children: [
+                                const _MiniTag('KGV'),
+                                const SizedBox(width: 9),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        race!.name,
+                                        style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                      Text(
+                                        race!.raceDate ?? 'Última etapa registrada',
+                                        style: const TextStyle(
+                                          color: TdpColors.muted,
+                                          fontSize: 9,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            _winnerPanel(),
+                            const SizedBox(height: 9),
+                            _InfoLine(
+                              label: 'Melhor volta',
+                              value: bestLap?.bestLap ?? 'Sem tempo',
+                              accent: TdpColors.amber,
+                            ),
+                            _InfoLine(
+                              label: 'Resultados',
+                              value: '${results.length} pilotos',
+                            ),
+                            const Spacer(),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 5,
+                              children: results.take(3).map((result) {
+                                final isBest = result.driverId == bestLapDriver;
+                                return _MiniTag(
+                                  '${result.position}º  ${isBest ? '★ ' : ''}P${result.position}',
+                                );
+                              }).toList(),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 13),
+                    Container(width: 1, color: TdpColors.border),
+                    const SizedBox(width: 13),
+                    Expanded(
+                      flex: 10,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'MAPA DA PISTA',
+                            style: TextStyle(
+                              color: TdpColors.muted,
+                              fontSize: 8,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Expanded(child: _trackMap()),
+                          const SizedBox(height: 7),
+                          Text(
+                            race == null
+                                ? 'Aguardando cadastro'
+                                : '${race!.venue}  •  ${race!.trackLengthMeters == null ? 'Mapa oficial' : '${race!.trackLengthMeters} m'}',
+                            style: const TextStyle(
+                              color: TdpColors.muted,
+                              fontSize: 9,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
