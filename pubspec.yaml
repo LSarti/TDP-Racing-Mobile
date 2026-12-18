@@ -1,7 +1,7 @@
 name: tdp_racing_next
 description: TDP Racing — painel desktop de gerenciamento e aplicativo Android de consulta para campeonatos de kart.
 publish_to: none
-version: 2.2.12+233
+version: 2.2.13+234
 
 environment:
   sdk: '>=3.13.0 <4.0.0'

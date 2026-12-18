@@ -631,8 +631,8 @@ class _HeroCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 310),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 310),
                 child: Text(
                   'Dados, desempenho e história do campeonato em um só lugar.',
                   maxLines: 2,
