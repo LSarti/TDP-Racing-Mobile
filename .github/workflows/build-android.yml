@@ -4,14 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'lib/**'
-      - 'assets/**'
-      - 'pubspec.yaml'
-      - 'pubspec.lock'
-      - 'scripts/**'
-      - 'test/**'
-      - '.github/workflows/build-android.yml'
 
 permissions:
   contents: read
