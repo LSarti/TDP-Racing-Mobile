@@ -282,7 +282,8 @@ class _MobileTopBar extends ConsumerWidget {
 
   Future<void> _refresh(BuildContext context, WidgetRef ref) async {
     try {
-      await ref.refresh(appSnapshotProvider.future);
+      ref.invalidate(appSnapshotProvider);
+      await ref.read(appSnapshotProvider.future);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Dados do campeonato atualizados.')),
