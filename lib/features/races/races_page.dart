@@ -85,7 +85,7 @@ class _RacesPageState extends ConsumerState<RacesPage> {
                               return DropdownMenuItem<int>(
                                 value: race.id,
                                 child: Text(
-                                  '\${race.name}  •  $count resultados',
+                                  '${race.name}  •  $count resultados',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -99,7 +99,7 @@ class _RacesPageState extends ConsumerState<RacesPage> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '\${selected.venue}  •  \${selected.raceDate ?? 'Data não informada'}',
+                            '${selected.venue}  •  ${selected.raceDate ?? 'Data não informada'}',
                             style: const TextStyle(
                               color: TdpColors.muted,
                               fontSize: 11,
@@ -199,7 +199,7 @@ class _RacesPageState extends ConsumerState<RacesPage> {
                                       ),
                                       const SizedBox(height: 3),
                                       Text(
-                                        '\${race.venue} • $count resultados',
+                                        '${race.venue} • $count resultados',
                                         style: const TextStyle(
                                           color: TdpColors.muted,
                                           fontSize: 9,
